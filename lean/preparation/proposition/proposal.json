@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$ and let $L_n$ be the face lattice of the type-$A$ permutohedron on $[n]=\\{1,\\ldots,n\\}$. Its nonempty faces are ordered set partitions into nonempty blocks, ordered by merging consecutive blocks.",
+      "id": "faces-and-order",
+      "lean_fragment": "structure RossiSpectrum.CutChain (n : ℕ) where\n  cuts : Finset (Finset (Fin n))\n  proper : ∀ c ∈ cuts, 0 < c.card ∧ c.card < n\n  comparable : ∀ c ∈ cuts, ∀ d ∈ cuts, c ⊆ d ∨ d ⊆ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A face with $b$ blocks has rank $n-b$. The adjoined bottom has rank $-1$.",
+      "id": "face-rank",
+      "lean_fragment": "def RossiSpectrum.rank {n : ℕ} : RossiSpectrum.Face n → ℤ\n  | none => -1\n  | some x => (n : ℤ) - 1 - x.cuts.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All joins are taken in $L_n$, and the empty join is the bottom.",
+      "id": "finite-joins",
+      "lean_fragment": "  | none, y => y\n  | some x, none => ↑x\n  | some x, some y => ↑({\n      cuts := x.cuts ∩ y.cuts",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The atoms are the singleton-block partitions, identified with permutations. All joins are taken in $L_n$, and the empty join is the bottom. A finite set $A$ of distinct atoms is irredundant for $x$ if its join is $x$ and the join of each proper subset of $A$ is strictly below $x$.",
+      "id": "irredundant-atom-sets",
+      "lean_fragment": "def RossiSpectrum.HasIrredundantFamily {α : Type*} [SemilatticeSup α] [OrderBot α]\n    (x : α) (k : ℕ) : Prop :=\n  ∃ A : Finset α, A.card = k ∧ (∀ a ∈ A, IsAtom a) ∧\n    A.sup id = x ∧ ∀ B : Finset α, B ⊂ A → B.sup id < x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each face $x$ of rank at least two, which sizes occur for inclusion-minimal sets of atoms whose join is $x$? Is the set of all such sizes exactly $\\{2,3,\\ldots,\\operatorname{rk}(x)\\}$?",
+      "id": "exact-spectrum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ (x : RossiSpectrum.Face n), 2 ≤ RossiSpectrum.rank x → ∀ (k : ℕ),\n    RossiSpectrum.HasIrredundantFamily x k ↔ 2 ≤ k ∧ (k : ℤ) ≤ RossiSpectrum.rank x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa62451faa2472637e0f035f2ae2a74cc1409c0d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for the exact spectrum of inclusion-minimal atom-set sizes, for every eligible face of every type-A permutohedron.",
+      "credit": "Giovanni Rossi defines the face lattice and proves the extremal bounds and their attainment in arXiv:2611.25741v1. TrureTuring records a separate Lean solution of the interval statement under Rossi.exact_spectrum.",
+      "motivation": "Proposition 5.5 determines the smallest and largest sizes of irredundant atom families. The first question in §10.3 item 4 asks which sizes occur between these extrema.",
+      "statement": "For each face $x$ of rank at least two, which sizes occur for inclusion-minimal sets of atoms whose join is $x$? Is the set of all such sizes exactly $\\{2,3,\\ldots,\\operatorname{rk}(x)\\}$?",
+      "title": "Irredundant atom-set sizes in the permutohedron face lattice (Rossi, §10.3 item 4)"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个 A 型置换多面体的每个符合秩条件的面，固定按包含关系极小的原子生成集的精确大小区间。",
+      "credit": "Giovanni Rossi 在 arXiv:2611.25741v1 定义面格并证明两个端点及其可达性。TrureTuring 另以 Rossi.exact_spectrum 登记完整区间的 Lean 解答。",
+      "motivation": "命题 5.5 确定了不可约原子生成集的最小与最大大小。第 10.3 节第 4 项首问进一步要求确定两端之间哪些大小可以实现。",
+      "statement": "对每个秩至少为二的面 $x$，所有以 $x$ 为并、且按包含关系极小的原子集合，可以取哪些大小？这些大小是否恰为 $\\{2,3,\\ldots,\\operatorname{rk}(x)\\}$？",
+      "title": "置换多面体面格中不可约原子生成集的大小（Rossi，第 10.3 节第 4 项）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-112433-BB5A-RossiIrredundantAtomSizes",
+  "review_scope": {
+    "boundary_cases": "The empty face, vertices, and edges have ranks −1, zero, and one, so the rank hypothesis excludes them. At rank two the interval contains exactly two.",
+    "correspondence": {
+      "conclusion": "The target asserts both that every occurring size belongs to the proposed interval and that every integer in the interval occurs for each eligible face.",
+      "correspondence": "The cut bijection preserves order, the bottom and all finite joins. It also preserves atoms, face rank, and the strict comparison of proper-subset joins. Natural cardinality compares to integer rank by coercion.",
+      "definitions": "Ordered partitions are identified with proper cumulative cut chains by Proposition 2.2. Reverse inclusion gives the face order, and adjoining a bottom gives the empty face.",
+      "hypotheses": "Section 2 adopts n ≥ 3. The eligible faces have rank at least two, the range treated by the first question and the corresponding part of Proposition 5.5.",
+      "reviewer": "site-review-hpn3VyIotk92evyHl62yZykDIWRdjjv28UV2CGc4ek4",
+      "scope": "The first sentence of item 4 gives the size-spectrum question. The second asks for the minimum number of irredundant generating sets whose union covers all atoms below the face.",
+      "source_statement": "Rossi asks which sizes from two through the face rank occur in §10.3 item 4, first sentence, page 26. Proposition 5.5 on pages 10–11 gives the two extrema."
+    },
+    "dependencies": "The frozen statement uses Mathlib finite sets, order atoms, an adjoined bottom and finite suprema. Proposition 2.2 and Theorem 3.1 support the cut-model interpretation.",
+    "domains": "The quantifiers range over natural dimensions n, all faces of the corresponding type-A permutohedron after adjoining bottom, and all natural cardinalities k.",
+    "nonvacuity": "At n = 3 the top has rank two and is the join of the permutations 123 and 231, whose flags are disjoint. Rank four already requires an interior size of three.",
+    "preparer": "site-publication-fa62451faa2472637e0f035f2ae2a74cc1409c0d",
+    "reviewer": "site-review-hpn3VyIotk92evyHl62yZykDIWRdjjv28UV2CGc4ek4",
+    "source_sha256": "ca63db8d6c77e2bff076f710761157424899f0a873ae3443fd4ede74e35802e9",
+    "target_digest": "3a7cd9c85204c1691c08a99e3483e0160a904e1c78c87743f05bbc29bf34c09c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giovanni Rossi"
+    ],
+    "locator": "arXiv:2611.25741v1, §10.3, item 4, first question, PDF p. 26, “Which sizes between 2 and rk x occur for minimal sets of atoms generating x?” PDF 第 26 页，第 10.3 节第 4 项首问：“Which sizes between 2 and rk x occur for minimal sets of atoms generating x?”",
+    "path": "README.md",
+    "prior_credit": "Rossi's Proposition 5.5 proves the two endpoints and excludes sizes outside them when the face has rank at least two. Section 10.3 asks which intermediate sizes occur. TrureTuring's exact_spectrum proves the full range for every such face.",
+    "revision": "fa62451faa2472637e0f035f2ae2a74cc1409c0d",
+    "sha256": "ca63db8d6c77e2bff076f710761157424899f0a873ae3443fd4ede74e35802e9"
+  },
+  "source_digest": "ca63db8d6c77e2bff076f710761157424899f0a873ae3443fd4ede74e35802e9",
+  "sources": {
+    "README.md": {
+      "sha256": "ca63db8d6c77e2bff076f710761157424899f0a873ae3443fd4ede74e35802e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Order.Atoms\nimport Mathlib.Order.Hom.WithTopBot\n\nopen Finset\n\n/-- The proper cumulative cuts of an ordered partition of the labels. -/\nstructure RossiSpectrum.CutChain (n : ℕ) where\n  cuts : Finset (Finset (Fin n))\n  proper : ∀ c ∈ cuts, 0 < c.card ∧ c.card < n\n  comparable : ∀ c ∈ cuts, ∀ d ∈ cuts, c ⊆ d ∨ d ⊆ c\n\nprivate theorem rossiSpectrum_cuts_injective {n : ℕ} :\n    Function.Injective (@RossiSpectrum.CutChain.cuts n) := by\n  intro x y h\n  cases x\n  cases y\n  cases h\n  rfl\n\ninstance {n : ℕ} : PartialOrder (RossiSpectrum.CutChain n) where\n  le x y := y.cuts ⊆ x.cuts\n  le_refl _ := Subset.rfl\n  le_trans _ _ _ hxy hyz := Subset.trans hyz hxy\n  le_antisymm _ _ hxy hyx := rossiSpectrum_cuts_injective (Subset.antisymm hyx hxy)\n\n/-- The faces, with an extra bottom for the empty face. -/\nabbrev RossiSpectrum.Face (n : ℕ) := WithBot (RossiSpectrum.CutChain n)\n\nprivate def rossiSpectrum_join {n : ℕ} : RossiSpectrum.Face n → RossiSpectrum.Face n →\n    RossiSpectrum.Face n\n  | none, y => y\n  | some x, none => ↑x\n  | some x, some y => ↑({\n      cuts := x.cuts ∩ y.cuts\n      proper := fun c hc => x.proper c (mem_inter.mp hc).1\n      comparable := fun c hc d hd => x.comparable c (mem_inter.mp hc).1 d (mem_inter.mp hd).1\n    } : RossiSpectrum.CutChain n)\n\nprivate theorem rossiSpectrum_coe_le {n : ℕ} {x y : RossiSpectrum.CutChain n} :\n    (x : RossiSpectrum.Face n) ≤ (y : RossiSpectrum.Face n) ↔ y.cuts ⊆ x.cuts :=\n  WithBot.coe_le_coe\n\nprivate theorem rossiSpectrum_join_lub {n : ℕ} (x y : RossiSpectrum.Face n) :\n    IsLUB {x, y} (rossiSpectrum_join x y) := by\n  suffices h : (x ≤ rossiSpectrum_join x y ∧ y ≤ rossiSpectrum_join x y) ∧\n      (∀ z : RossiSpectrum.Face n, x ≤ z ∧ y ≤ z → rossiSpectrum_join x y ≤ z) by\n    simpa only [IsLUB, IsLeast, upperBounds, lowerBounds, Set.mem_ofPred_eq,\n      Set.forall_mem_insert, Set.forall_mem_singleton] using h\n  cases x using WithBot.recBotCoe\n  · exact ⟨⟨bot_le, le_rfl⟩, fun _ hz => hz.2⟩\n  rename_i x\n  cases y using WithBot.recBotCoe\n  · exact ⟨⟨le_rfl, bot_le⟩, fun _ hz => hz.1⟩\n  rename_i y\n  refine ⟨⟨rossiSpectrum_coe_le.2 inter_subset_left, rossiSpectrum_coe_le.2 inter_subset_right⟩, ?_⟩\n  rintro z ⟨hx, hy⟩\n  cases z using WithBot.recBotCoe\n  · exact (WithBot.coe_ne_bot (le_bot_iff.mp hx)).elim\n  exact rossiSpectrum_coe_le.2\n    (subset_inter (rossiSpectrum_coe_le.1 hx) (rossiSpectrum_coe_le.1 hy))\n\ninstance {n : ℕ} : SemilatticeSup (RossiSpectrum.Face n) :=\n  SemilatticeSup.ofIsLUB rossiSpectrum_join rossiSpectrum_join_lub\n\n/-- Rossi's rank is the dimension of a face, with rank −1 at bottom. -/\ndef RossiSpectrum.rank {n : ℕ} : RossiSpectrum.Face n → ℤ\n  | none => -1\n  | some x => (n : ℤ) - 1 - x.cuts.card\n\n/-- An inclusion-minimal family of distinct atoms with join equal to the given face. -/\ndef RossiSpectrum.HasIrredundantFamily {α : Type*} [SemilatticeSup α] [OrderBot α]\n    (x : α) (k : ℕ) : Prop :=\n  ∃ A : Finset α, A.card = k ∧ (∀ a ∈ A, IsAtom a) ∧\n    A.sup id = x ∧ ∀ B : Finset α, B ⊂ A → B.sup id < x\n\n/-- Rossi, arXiv:2611.25741v1, §10.3 item 4, first question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ (x : RossiSpectrum.Face n), 2 ≤ RossiSpectrum.rank x → ∀ (k : ℕ),\n    RossiSpectrum.HasIrredundantFamily x k ↔ 2 ≤ k ∧ (k : ℤ) ≤ RossiSpectrum.rank x\n",
+    "state": "preparing",
+    "target_digest": "3a7cd9c85204c1691c08a99e3483e0160a904e1c78c87743f05bbc29bf34c09c"
+  },
+  "target_id": "proposition"
+}

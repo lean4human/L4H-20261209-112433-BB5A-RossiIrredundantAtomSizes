@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty chain gives the one-block top. WithBot adds the distinct empty face below every chain.",
+      "clause": "faces-and-order",
+      "conclusion": "The Lean order y.cuts ⊆ x.cuts deletes block boundaries when passing from x up to y, so it implements merging consecutive blocks.",
+      "definitions": "Fin n is the n-label set. Proper comparable cuts form a strict chain when listed by size, and successive set differences give the ordered blocks.",
+      "dependencies": "The frozen structure uses nested Finsets and the order instance uses reverse subset. Proposition 2.2 gives the inverse cut construction.",
+      "hypotheses": "The two strict cardinality bounds exclude the empty set and the full ground set. Pairwise comparability by inclusion gives the chain condition.",
+      "nonvacuity": "For n = 3 the chain with the one cut {1,2} gives the two-block face (12|3).",
+      "quantifiers": "For each n ≥ 3 the face variable ranges over every proper-cut chain of the n labels and the adjoined bottom.",
+      "scope_and_credit": "Rossi's Definition 2.1 and Proposition 2.2 on page 3 supply the Type A cut dictionary used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom has rank −1, permutations have rank zero, and the top has rank n − 1.",
+      "clause": "face-rank",
+      "conclusion": "The target rank equals the rank in Definition 2.3 of the paper on both constructors of WithBot.",
+      "definitions": "Each b-block partition contributes exactly b − 1 distinct cuts, so n − 1 minus the cut count equals n − b.",
+      "dependencies": "The rank calculation uses cut cardinality and its cast from naturals to integers. Definition 2.3 uses the same formula.",
+      "hypotheses": "The target imposes n ≥ 3 and rank at least two. The integer codomain also represents the paper's rank of the empty face.",
+      "nonvacuity": "The one-block face at n = 3 has no cuts and rank 2, so the face filter includes it.",
+      "quantifiers": "The rank function evaluates every face in Face n, including the extra bottom, before the target restricts the quantified faces.",
+      "scope_and_credit": "Rossi's Definition 2.3 on page 3 fixes dimension rank and the rank −1 convention for the empty face.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty witness joins to bottom, while intersecting disjoint cut chains yields the empty chain of the top face.",
+      "clause": "finite-joins",
+      "conclusion": "The resulting SemilatticeSup and the inherited OrderBot compute the paper's join for every finite family of atoms.",
+      "definitions": "Reverse inclusion makes the intersection of cut chains the least upper bound. The added bottom acts as the identity for join.",
+      "dependencies": "The frozen proof establishes IsLUB for the binary operation and Mathlib Finset.sup folds it with bottom as the neutral element.",
+      "hypotheses": "Intersecting chains retains nonempty proper cuts and their comparability. Finset.sup uses the same bottom for the empty family.",
+      "nonvacuity": "For n = 3 the flags of 123 and 231 are disjoint, so their intersection represents the one-block top.",
+      "quantifiers": "The binary operation covers every pair of faces, and the finite supremum applies to every witness set and every proper subset.",
+      "scope_and_credit": "Rossi's Theorem 3.1(1), page 5, supplies binary cut intersection. Its finite version follows by iterating the join.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a witness of rank at least two even the empty proper subset has join strictly below x. An atom's singleton family generates only that atom.",
+      "clause": "irredundant-atom-sets",
+      "conclusion": "Every B properly contained in A has join at most x by monotonicity. The strict inequality is therefore equivalent to its join differing from x.",
+      "definitions": "IsAtom means covering the adjoined bottom. The minimal chains in the reverse-inclusion order are maximal cut flags, corresponding to permutations.",
+      "dependencies": "The predicate uses Finset.card, IsAtom and Finset.sup. Its strict comparison uses the same partial order as the join.",
+      "hypotheses": "The Finset has distinct members. The function requires every member to be an atom and that the join of A equal x.",
+      "nonvacuity": "At n = 3 the two permutations 123 and 231 join to the top. Removing either yields a rank-zero atom whose join lies below that top.",
+      "quantifiers": "For each x and k the predicate existentially chooses a k-element Finset A, tests every member and then tests every proper subset B.",
+      "scope_and_credit": "Lemma 2.5 and Corollary 2.6 on page 4 identify the atoms. Section 5.3 on page 10 defines irredundancy by proper subfamilies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank two the only permitted size is two. Sizes zero and one, and sizes above the integer face rank, are ruled out throughout the stated domain.",
+      "clause": "exact-spectrum",
+      "conclusion": "The forward implication excludes all sizes outside the proposed interval. The reverse implication supplies a witness of every size in the interval for each x.",
+      "definitions": "The left side is existence of a size-k inclusion-minimal atom set generating x. The right side tests both closed bounds on k.",
+      "dependencies": "The target depends on the frozen rank and irredundancy predicates. The bridge to Rossi.exact_spectrum belongs to the separate proof candidate.",
+      "hypotheses": "The standing dimension bound comes from the opening of §2. The face-rank bound selects the range of Proposition 5.5 relevant to item 4.",
+      "nonvacuity": "The n = 5 top has rank four. Realizing k = 3 there tests an interior size beyond the two endpoints proved in Proposition 5.5.",
+      "quantifiers": "The order of quantifiers is every n ≥ 3, every face x of rank at least two in that dimension, and every natural number k.",
+      "scope_and_credit": "Rossi's §10.3 item 4 first question on page 26 asks for cardinalities, with the bounds and extrema credited to his Proposition 5.5. The second question asks how many generating sets cover At(x).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5de0862fa5a7763cfa5cd5c2618a178423037b064193c9381bd6fe8d79973e73",
+  "repository": "lean4human/L4H-20261209-112433-BB5A-RossiIrredundantAtomSizes",
+  "reviewer_operation": "site-review-hpn3VyIotk92evyHl62yZykDIWRdjjv28UV2CGc4ek4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived arXiv:2611.25741v1 PDF supplies four pieces of the correspondence. Section 2 sets the dimension range and proves the bijection, face order, rank and atoms. Theorem 3.1 computes joins by intersecting cuts of nonempty faces. Section 5.3 defines irredundancy by excluding every proper subfamily with the same join, and Proposition 5.5 establishes and attains the endpoints for all faces of rank at least two. The first question of §10.3 item 4 asks which intervening sizes occur. Its natural positive proposition is the exact interval, expressed here as membership in both directions for each candidate natural number. The next sentence asks a separate covering problem.",
+  "source_digest": "ca63db8d6c77e2bff076f710761157424899f0a873ae3443fd4ede74e35802e9",
+  "target_id": "proposition"
+}
