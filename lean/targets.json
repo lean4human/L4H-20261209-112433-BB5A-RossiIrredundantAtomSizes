@@ -24,6 +24,30 @@
           "value": "最小值与最大值只给出按包含关系极小的生成集的大小界限。完整答案确定在每个符合秩条件的面上，是否能实现界限之间的每一个整数大小。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty face, vertices, and edges have ranks −1, zero, and one, so the rank hypothesis excludes them. At rank two the interval contains exactly two.",
+        "correspondence": {
+          "conclusion": "The target asserts both that every occurring size belongs to the proposed interval and that every integer in the interval occurs for each eligible face.",
+          "correspondence": "The cut bijection preserves order, the bottom and all finite joins. It also preserves atoms, face rank, and the strict comparison of proper-subset joins. Natural cardinality compares to integer rank by coercion.",
+          "definitions": "Ordered partitions are identified with proper cumulative cut chains by Proposition 2.2. Reverse inclusion gives the face order, and adjoining a bottom gives the empty face.",
+          "hypotheses": "Section 2 adopts n ≥ 3. The eligible faces have rank at least two, the range treated by the first question and the corresponding part of Proposition 5.5.",
+          "reviewer": "site-review-hpn3VyIotk92evyHl62yZykDIWRdjjv28UV2CGc4ek4",
+          "scope": "The first sentence of item 4 gives the size-spectrum question. The second asks for the minimum number of irredundant generating sets whose union covers all atoms below the face.",
+          "source_statement": "Rossi asks which sizes from two through the face rank occur in §10.3 item 4, first sentence, page 26. Proposition 5.5 on pages 10–11 gives the two extrema."
+        },
+        "dependencies": "The frozen statement uses Mathlib finite sets, order atoms, an adjoined bottom and finite suprema. Proposition 2.2 and Theorem 3.1 support the cut-model interpretation.",
+        "domains": "The quantifiers range over natural dimensions n, all faces of the corresponding type-A permutohedron after adjoining bottom, and all natural cardinalities k.",
+        "evidence": {
+          "audit_sha256": "76b1c31390ddcd91f2f4d4acc50509831d58ed24c5eb856331275b9fc9756616",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5de0862fa5a7763cfa5cd5c2618a178423037b064193c9381bd6fe8d79973e73"
+        },
+        "nonvacuity": "At n = 3 the top has rank two and is the join of the permutations 123 and 231, whose flags are disjoint. Rank four already requires an interior size of three.",
+        "preparer": "site-publication-fa62451faa2472637e0f035f2ae2a74cc1409c0d",
+        "reviewer": "site-review-hpn3VyIotk92evyHl62yZykDIWRdjjv28UV2CGc4ek4",
+        "source_sha256": "ca63db8d6c77e2bff076f710761157424899f0a873ae3443fd4ede74e35802e9",
+        "target_digest": "3a7cd9c85204c1691c08a99e3483e0160a904e1c78c87743f05bbc29bf34c09c"
+      },
       "source": {
         "authors": [
           "Giovanni Rossi"
@@ -34,7 +58,7 @@
         "revision": "fa62451faa2472637e0f035f2ae2a74cc1409c0d",
         "sha256": "ca63db8d6c77e2bff076f710761157424899f0a873ae3443fd4ede74e35802e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a7cd9c85204c1691c08a99e3483e0160a904e1c78c87743f05bbc29bf34c09c"
     }
   }
