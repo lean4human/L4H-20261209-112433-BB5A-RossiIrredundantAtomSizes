@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-112433-BB5A-RossiIrredundantAtomSizes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each face $x$ of rank at least two, which sizes occur for inclusion-minimal sets of atoms whose join is $x$? Is the set of all such sizes exactly $\\{2,3,\\ldots,\\operatorname{rk}(x)\\}$?",
+          "title": "Irredundant atom-set sizes in the permutohedron face lattice (Rossi, §10.3 item 4)",
+          "value": "The endpoints alone leave open which sizes can occur for sets that are minimal under inclusion. A complete answer determines whether every intermediate size can occur at every face of the appropriate rank."
+        },
+        "zh": {
+          "statement": "对每个秩至少为二的面 $x$，所有以 $x$ 为并、且按包含关系极小的原子集合，可以取哪些大小？这些大小是否恰为 $\\{2,3,\\ldots,\\operatorname{rk}(x)\\}$？",
+          "title": "置换多面体面格中不可约原子生成集的大小（Rossi，第 10.3 节第 4 项）",
+          "value": "最小值与最大值只给出按包含关系极小的生成集的大小界限。完整答案确定在每个符合秩条件的面上，是否能实现界限之间的每一个整数大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giovanni Rossi"
+        ],
+        "locator": "arXiv:2611.25741v1, §10.3, item 4, first question, PDF p. 26, “Which sizes between 2 and rk x occur for minimal sets of atoms generating x?” PDF 第 26 页，第 10.3 节第 4 项首问：“Which sizes between 2 and rk x occur for minimal sets of atoms generating x?”",
+        "path": "README.md",
+        "prior_credit": "Rossi's Proposition 5.5 proves the two endpoints and excludes sizes outside them when the face has rank at least two. Section 10.3 asks which intermediate sizes occur. TrureTuring's exact_spectrum proves the full range for every such face.",
+        "revision": "fa62451faa2472637e0f035f2ae2a74cc1409c0d",
+        "sha256": "ca63db8d6c77e2bff076f710761157424899f0a873ae3443fd4ede74e35802e9"
+      },
+      "state": "preparing",
+      "target_digest": "3a7cd9c85204c1691c08a99e3483e0160a904e1c78c87743f05bbc29bf34c09c"
+    }
+  }
 }
