@@ -35,8 +35,10 @@ private theorem rossiSpectrum_map_family {α β : Type*}
     have map_back : C.map emb = B := by
       ext b
       simp only [C, emb, Finset.mem_map_equiv, Equiv.symm_symm, Equiv.apply_symm_apply]
-    have hC : C ⊂ A :=
-      Finset.map_ssubset_map.mp (by simpa only [map_back] using hB)
+    have hmapped : C.map emb ⊂ A.map emb := by
+      rw [map_back]
+      exact hB
+    have hC : C ⊂ A := Finset.map_ssubset_map.mp hmapped
     rw [← map_back, map_join]
     exact e.lt_iff_lt.2 (hproper C hC)
 
